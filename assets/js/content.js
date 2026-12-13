@@ -189,7 +189,7 @@ window.SITE = {
       category: "Personal Project · Web App",
       period: "Dec 2026",
       summary: "A free tool that tells a Filipino homeowner how many solar panels they need, what it will cost, how much they save on their Meralco bill, when it pays back, and how much CO2 it avoids.",
-      cover: "assets/img/projects/thumb/sinag-home.webp",
+      cover: "assets/img/projects/covers/cover-sinag.svg",
       live: "https://cjmanlapat.github.io/sinag-solar/",
       liveLabel: "Live app",
       images: [
@@ -216,7 +216,7 @@ window.SITE = {
       category: "Personal Project · Web App",
       period: "Dec 2026",
       summary: "A free browser tool that checks carbon activity data for errors, converts units, calculates Scope 1, 2 and 3 emissions with official 2026 factors, and keeps a full audit trail.",
-      cover: "assets/img/projects/thumb/cdc-issues.webp",
+      cover: "assets/img/projects/covers/cover-cdc.svg",
       live: "https://cjmanlapat.github.io/carbon-data-checker/",
       liveLabel: "Live app",
       images: [
@@ -243,7 +243,7 @@ window.SITE = {
       category: "Data & Dashboards",
       period: "Jan 2026 – May 2026",
       summary: "Unified national marine litter datasets into one structured repository with a Python ETL pipeline and QA/QC, delivered as an interactive Power BI dashboard.",
-      cover: "assets/img/maps/thumb/dash-npoa-overview.webp",
+      cover: "assets/img/projects/covers/cover-npoa.svg",
       live: "https://app.powerbi.com/view?r=eyJrIjoiOTY3ZjEzNDgtYzlhZS00M2M2LTk4N2YtNzY2MjI4ZGNmNGQ4IiwidCI6ImY2ZjRhNjkyLTQzYjMtNDMzYi05MmIyLTY1YzRlNmNjZDkyMCIsImMiOjEwfQ%3D%3D",
       images: [
         { src: "assets/img/maps/full/dash-npoa-overview.webp", thumb: "assets/img/maps/thumb/dash-npoa-overview.webp", caption: "Overview: national totals, spatial distribution, product types and top 10 macro litter." },
@@ -265,7 +265,7 @@ window.SITE = {
       category: "Data & Dashboards",
       period: "Nov 2025 – May 2026",
       summary: "Built an analysis-ready freshwater sediment dataset (2020–2024) with a Python ETL pipeline, summarized in Power BI dashboards of metals, physicochemical and ecotoxicity data.",
-      cover: "assets/img/maps/thumb/dash-sedqg.webp",
+      cover: "assets/img/projects/covers/cover-sedqg.svg",
       images: [
         { src: "assets/img/maps/full/dash-sedqg.webp", thumb: "assets/img/maps/thumb/dash-sedqg.webp", caption: "Interim SedQG dashboard: 283 samples across 15 sites, with metal distribution, physicochemical characteristics, ecotoxicity indicators and sediment distribution." }
       ],
@@ -283,7 +283,7 @@ window.SITE = {
       category: "GIS & Remote Sensing",
       period: "Mar 2025 – Apr 2025",
       summary: "Eleven baseline maps of Taliptip, Bulakan: study area, sampling stations, LULC, NDVI, LST and SST from field-validated and satellite-derived data.",
-      cover: "assets/img/maps/thumb/nmia-lst.webp",
+      cover: "assets/img/projects/covers/cover-nmia.svg",
       images: ["nmia-lst", "nmia-lulc", "nmia-ndvi", "nmia-sst", "nmia-research-site", "nmia-sampling-stations", "nmia-water-quality", "nmia-soil-quality", "nmia-social-impact", "nmia-bird-inventory", "nmia-tree-inventory"],
       description: "Created GIS baseline maps for the NMIA project site in Taliptip, Bulakan, using field-validated data and satellite-derived layers. Produced LULC, NDVI, LST, SST, study area, and sampling site maps using ArcGIS and SeaDAS, applying raster preprocessing, reclassification, clipping, and spatial analysis workflows to deliver accurate, analysis-ready outputs for baseline environmental assessment.",
       highlights: [
@@ -300,7 +300,7 @@ window.SITE = {
       category: "Hazard Mapping",
       period: "Jun 2024 – Jul 2024",
       summary: "Liquefaction hazard maps for Sarangani Province built from geomorphological, geological, hydrological and historical liquefaction layers, plus geomorphological maps of Masbate.",
-      cover: "assets/img/maps/thumb/liquephi-sarangani-liquefaction-hazard.webp",
+      cover: "assets/img/projects/covers/cover-liquephi.svg",
       images: ["liquephi-sarangani-liquefaction-hazard", "liquephi-sarangani-geomorph-liquefaction", "liquephi-sarangani-geomorphic-units", "liquephi-sarangani-hydrological", "liquephi-masbate-geomorph-terrain", "liquephi-masbate-geomorph-satellite"],
       description: "Created liquefaction hazard maps for Sarangani Province by first developing geomorphological, geological, hydrological, and historical liquefaction maps as baseline layers. Processed and analyzed spatial datasets using ArcGIS Desktop and QGIS, applying geoprocessing tools, spatial overlays, and attribute analysis to identify zones susceptible to soil liquefaction. Integrated multi-source data, including topography, soil type, groundwater levels, and historical earthquake records, to generate hazard maps supporting predictive modeling and risk assessment. Ensured spatial accuracy, consistency, and technical rigor in mapping outputs for use in disaster preparedness and mitigation planning.",
       highlights: [
