@@ -106,3 +106,13 @@ in that project, then **Deploy → Manage deployments → ✏️ → Version: Ne
 - **Keyboard:** ← → or Page Up / Page Down switch pages; Esc closes windows.
 - **Test on your computer:** double-click `index.html`.
 - **Site went blank after an edit?** A quote `"` or comma `,` is probably missing in `content.js` near your last change.
+
+
+## Play page: Data Hunt
+
+- The game lives in `assets/js/game.js` (5 fixed sets, 10 issues each). You don't need to edit it.
+- The shared leaderboard uses its own Google Apps Script web app, separate from the contact form.
+  Its code is in `leaderboard-apps-script.js` (project "Data Hunt Leaderboard" in ccmanlapat@up.edu.ph).
+  Scores are stored in the Google Sheet "Data Hunt Leaderboard" in that account's Drive.
+- The web app URL is set in `assets/js/content.js` → `game.leaderboardEndpoint`.
+- To remove a score, delete its row in the sheet. Each name keeps only its best result on the board.
