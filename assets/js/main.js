@@ -278,6 +278,11 @@
     navigate(pages[i].id); return true;
   }
   function fromHash() {
+    var code = null; try { code = new URLSearchParams(location.search).get("code"); } catch (e) {}
+    if (code && CODE_REQ[code]) {
+      try { history.replaceState(null, "", location.pathname + "#contact"); } catch (e) {}
+      requestCode(CODE_REQ[code]); return;
+    }
     var h = location.hash.slice(1), m = h.match(/^project-(\d+)$/);
     if (m) { showPage("projects"); setTab("cases"); setTimeout(function () { openProject(+m[1] - 1, true); }, 350); return; }
     showPage(pageIndex(h) >= 0 ? h : "home");
@@ -606,17 +611,7 @@
       var b = e.target.closest("[data-request]"); if (!b) return;
       var proj = b.getAttribute("data-request");
       pm.el.close();
-      setTimeout(function () {
-        showPage("contact");
-        try { history.replaceState(null, "", "#contact"); } catch (err) {}
-        var subj = $("#f-subject"), msg = $("#f-message");
-        subj.value = "Code request: " + proj;
-        if (!msg.value.trim() || /^Hi CJ,\n\nI'd like to request access to the code/.test(msg.value)) {
-          msg.value = "Hi CJ,\n\nI'd like to request access to the code for " + proj + ".\n\nWhat I'll use it for: \nMy GitHub username: ";
-        }
-        [subj, msg].forEach(function (el) { el.dispatchEvent(new Event("input", { bubbles: true })); });
-        setTimeout(function () { var n = $("#f-name"); (n.value.trim() ? msg : n).focus({ preventScroll: true }); }, 450);
-      }, 60);
+      setTimeout(function () { requestCode(proj); }, 60);
     });
     wireDialog(pm.el);
   }
@@ -643,6 +638,20 @@
       var done = function () { b.classList.add("done"); b.innerHTML = icon("check"); setTimeout(function () { b.classList.remove("done"); b.innerHTML = icon("copy"); }, 1600); };
       try { navigator.clipboard.writeText(b.getAttribute("data-copy")).then(done, function () {}); } catch (err) {}
     });
+  }
+
+  /* ---------- Code requests: opens the contact form filled in ---------- */
+  var CODE_REQ = { "sinag": "Sinag (rooftop solar calculator)", "carbon-data-checker": "Carbon Data Checker" };
+  function requestCode(proj) {
+    showPage("contact");
+    try { history.replaceState(null, "", "#contact"); } catch (err) {}
+    var subj = $("#f-subject"), msg = $("#f-message");
+    subj.value = "Code request: " + proj;
+    if (!msg.value.trim() || /^Hi CJ,\n\nI'd like to request access to the code/.test(msg.value)) {
+      msg.value = "Hi CJ,\n\nI'd like to request access to the code for " + proj + ".\n\nWhat I'll use it for: \nMy GitHub username: ";
+    }
+    [subj, msg].forEach(function (el) { el.dispatchEvent(new Event("input", { bubbles: true })); });
+    setTimeout(function () { var n = $("#f-name"); (n.value.trim() ? msg : n).focus({ preventScroll: true }); }, 450);
   }
 
   /* ---------- Contact form: Google Sheet + email, Formspree, or email app ---------- */
