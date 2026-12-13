@@ -79,7 +79,7 @@ window.SITE = {
      (separate from the contact form). Leave "" to keep scores in each visitor's browser only. */
   game: {
     leaderboardEndpoint: "https://script.google.com/macros/s/AKfycbyME13Vv4mJ-aAalZBw8oItmr6cP5k4vhTYA41HiUFx_sLNkffGfRYvBMzCf8zkneuE9Q/exec",
-    seed: [{ name: "CJ Manlapat", found: 10, timeMs: 14240 }]
+    seed: [{ name: "CJ", found: 10, timeMs: 14240 }]
   },
 
   /* ---------- SKILLS & EXPERTISE ----------

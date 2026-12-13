@@ -21,7 +21,7 @@
     { key: "usage", label: "Usage (kWh)", short: "kWh", mono: true, num: true }
   ];
   var LIVES = 3, HINT_MS = 10000, NAME_MAX = 20;
-  var SEED = (CFG.seed || [{ name: "CJ Manlapat", found: 10, timeMs: 14240 }]);
+  var SEED = (CFG.seed || [{ name: "CJ", found: 10, timeMs: 14240 }]);
 
   var root = document.getElementById("game");
   if (!root) return;
