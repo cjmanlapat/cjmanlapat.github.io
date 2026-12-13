@@ -116,3 +116,6 @@ in that project, then **Deploy → Manage deployments → ✏️ → Version: Ne
   Scores are stored in the Google Sheet "Data Hunt Leaderboard" in that account's Drive.
 - The web app URL is set in `assets/js/content.js` → `game.leaderboardEndpoint`.
 - To remove a score, delete its row in the sheet. Each name keeps only its best result on the board.
+
+**After editing CSS or JS:** bump the `?v=` number on the `<link>`/`<script>` tags in `index.html`
+(e.g. `?v=20261213b` → `?v=20261214a`) so visitors' browsers load the new version immediately.
