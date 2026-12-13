@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#064e3b"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+ <radialGradient id="gl" cx="50%" cy="48%" r="45%"><stop offset="0" stop-color="#5eead4" stop-opacity=".38"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
+ <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" fill-opacity=".10"/></pattern>
+ <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".20"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+ <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#bg)"/>
+<rect width="1200" height="900" fill="url(#dots)"/>
+<rect width="1200" height="900" fill="url(#gl)"/>
+
+<g fill="#fff" fill-opacity=".09">
+ <rect x="70" y="110" width="300" height="34" rx="10"/><rect x="70" y="160" width="300" height="34" rx="10"/><rect x="70" y="210" width="300" height="34" rx="10"/>
+ <rect x="840" y="640" width="290" height="34" rx="10"/><rect x="840" y="690" width="290" height="34" rx="10"/><rect x="840" y="740" width="290" height="34" rx="10"/>
+</g>
+<rect x="240" y="160" width="130" height="34" rx="10" fill="#f87171" fill-opacity=".45"/>
+<rect x="840" y="690" width="120" height="34" rx="10" fill="#fbbf24" fill-opacity=".45"/>
+<g stroke="#fff" stroke-opacity=".16" stroke-width="2" fill="none"><path d="M-20 720 Q300 600 640 700 T1240 620"/></g><g filter="url(#sh)"><rect x="430.0" y="280.0" width="340" height="340" rx="78" fill="url(#tile)" stroke="#fff" stroke-opacity=".35" stroke-width="2.5"/></g>
+<g transform="translate(430.0 280.0)">
+<g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="13">
+ <path d="M96 222 a52 52 0 0 1 6-103 a70 70 0 0 1 132-14 a56 56 0 0 1 18 117 Z" fill="#fff" fill-opacity=".14"/>
+</g>
+<text x="150" y="178" stroke="none" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="58" fill="#fff">CO<tspan font-size="34" dy="12">2</tspan></text>
+<g transform="translate(240 246)">
+ <circle r="52" fill="#34d399" stroke="#fff" stroke-width="9"/>
+ <path d="M-22 2 L-6 18 L24 -14" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"/>
+</g></g>
+</svg>

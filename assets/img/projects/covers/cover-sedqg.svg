@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#134e4a"/><stop offset="1" stop-color="#4d7c0f"/></linearGradient>
+ <radialGradient id="gl" cx="50%" cy="48%" r="45%"><stop offset="0" stop-color="#a3e635" stop-opacity=".38"/><stop offset="1" stop-color="#a3e635" stop-opacity="0"/></radialGradient>
+ <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" fill-opacity=".10"/></pattern>
+ <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".20"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+ <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#bg)"/>
+<rect width="1200" height="900" fill="url(#dots)"/>
+<rect width="1200" height="900" fill="url(#gl)"/>
+
+<path d="M-20 160 C220 120 300 300 560 250 S900 120 1240 180" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="26" stroke-linecap="round"/>
+<path d="M-20 160 C220 120 300 300 560 250 S900 120 1240 180" fill="none" stroke="#a5f3fc" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>
+<g fill="#fff">
+ <rect x="0" y="690" width="1200" height="40" fill-opacity=".07"/><rect x="0" y="740" width="1200" height="50" fill-opacity=".11"/><rect x="0" y="800" width="1200" height="100" fill-opacity=".15"/>
+</g>
+<g fill="#fff" fill-opacity=".2"><circle cx="140" cy="765" r="6"/><circle cx="320" cy="840" r="9"/><circle cx="520" cy="770" r="5"/><circle cx="760" cy="850" r="8"/><circle cx="960" cy="770" r="6"/><circle cx="1100" cy="845" r="7"/></g><g filter="url(#sh)"><rect x="430.0" y="280.0" width="340" height="340" rx="78" fill="url(#tile)" stroke="#fff" stroke-opacity=".35" stroke-width="2.5"/></g>
+<g transform="translate(430.0 280.0)">
+<g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="11">
+ <path d="M170 52 C170 52 108 124 108 168 a62 62 0 0 0 124 0 C232 124 170 52 170 52 Z" fill="#fff" fill-opacity=".16"/>
+</g>
+<g fill="#fff">
+ <rect x="62" y="252" width="216" height="16" rx="8" fill-opacity=".85"/>
+ <rect x="62" y="276" width="216" height="16" rx="8" fill-opacity=".55"/>
+ <rect x="62" y="300" width="216" height="16" rx="8" fill-opacity=".3"/>
+</g>
+<path d="M140 176 q15 -10 30 0 t30 0" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8" stroke="#a5f3fc"/></g>
+</svg>

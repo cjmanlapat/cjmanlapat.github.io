@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c2d12"/><stop offset="1" stop-color="#b91c1c"/></linearGradient>
+ <radialGradient id="gl" cx="50%" cy="48%" r="45%"><stop offset="0" stop-color="#fca5a5" stop-opacity=".38"/><stop offset="1" stop-color="#fca5a5" stop-opacity="0"/></radialGradient>
+ <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" fill-opacity=".10"/></pattern>
+ <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".20"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+ <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#bg)"/>
+<rect width="1200" height="900" fill="url(#dots)"/>
+<rect width="1200" height="900" fill="url(#gl)"/>
+
+<path d="M-20 470 h220 l30 -60 l30 120 l30 -200 l30 260 l30 -170 l30 90 l20 -40 h1200" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="4" stroke-linejoin="round"/>
+<g fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2.5">
+ <ellipse cx="980" cy="230" rx="180" ry="110"/><ellipse cx="980" cy="230" rx="120" ry="70"/><ellipse cx="980" cy="230" rx="60" ry="34"/>
+ <ellipse cx="200" cy="740" rx="170" ry="90"/><ellipse cx="200" cy="740" rx="100" ry="52"/>
+</g><g filter="url(#sh)"><rect x="430.0" y="280.0" width="340" height="340" rx="78" fill="url(#tile)" stroke="#fff" stroke-opacity=".35" stroke-width="2.5"/></g>
+<g transform="translate(430.0 280.0)">
+<path d="M40 70 Q90 44 140 70 T240 70 T300 70" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="10" stroke="#fecaca"/>
+<g fill="#fff">
+ <path d="M40 140 H300 V178 H40 Z" fill-opacity=".85"/>
+ <path d="M40 190 H300 V228 H40 Z" fill-opacity=".55"/>
+ <path d="M40 240 H300 V290 a10 10 0 0 1 -10 10 H50 a10 10 0 0 1 -10 -10 Z" fill-opacity=".3"/>
+</g>
+<path d="M176 128 L156 170 L186 196 L160 238 L182 270 L170 300" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="12" stroke="#7f1d1d"/>
+<g fill="#bfdbfe"><circle cx="90" cy="268" r="9"/><circle cx="240" cy="262" r="8"/><circle cx="118" cy="214" r="7"/><circle cx="252" cy="208" r="7"/></g></g>
+</svg>

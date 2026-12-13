@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b45309"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+ <radialGradient id="gl" cx="50%" cy="48%" r="45%"><stop offset="0" stop-color="#fde68a" stop-opacity=".38"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+ <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" fill-opacity=".10"/></pattern>
+ <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".20"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient>
+ <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#000" flood-opacity=".35"/></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#bg)"/>
+<rect width="1200" height="900" fill="url(#dots)"/>
+<rect width="1200" height="900" fill="url(#gl)"/>
+
+<g stroke="#fff" stroke-opacity=".14" stroke-width="2" fill="none">
+ <path d="M-20 760 Q300 640 620 720 T1240 660"/><path d="M-20 820 Q320 720 640 790 T1240 740"/>
+</g>
+<g fill="#fff" fill-opacity=".10">
+ <rect x="80" y="120" width="150" height="16" rx="8"/><rect x="80" y="150" width="96" height="16" rx="8"/>
+ <rect x="960" y="700" width="160" height="16" rx="8"/><rect x="1010" y="730" width="110" height="16" rx="8"/>
+</g>
+<g stroke="#fff" stroke-opacity=".22" stroke-width="3" fill="none">
+ <polyline points="880,250 930,220 980,236 1030,190 1080,200 1130,150"/>
+</g>
+<circle cx="1130" cy="150" r="8" fill="#fff" fill-opacity=".6"/><g filter="url(#sh)"><rect x="430.0" y="280.0" width="340" height="340" rx="78" fill="url(#tile)" stroke="#fff" stroke-opacity=".35" stroke-width="2.5"/></g>
+<g transform="translate(430.0 280.0)">
+<g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="14">
+ <circle cx="170" cy="104" r="38" fill="#fde68a"/>
+ <path d="M170 38v-14M104 104H90M250 104h-14M123 57l-10-10M217 57l10-10M123 151l-10 10M217 151l10 10" stroke-width="11"/>
+</g>
+<g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="11">
+ <path d="M70 300 L108 196 H232 L270 300 Z" fill="#fff" fill-opacity=".16"/>
+ <path d="M89 248 H251 M136 196 L122 300 M204 196 L218 300"/>
+</g></g>
+</svg>
