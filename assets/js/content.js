@@ -181,8 +181,36 @@ window.SITE = {
   /* ---------- PROJECTS (Case Studies tab) ----------
      images:  a map id from the gallery above, or { src, thumb, caption }.
      links:   buttons shown in the project window (optional).
-     live:    if set, the card shows a "Live dashboard" button that opens it. */
+     live:    if set, the card shows a "Live dashboard" button that opens it
+              (set liveLabel to change the button text, e.g. "Live app"). */
   projects: [
+    {
+      title: "Carbon Data Checker: an open-source QA/QC and emissions calculator",
+      category: "Personal Project · Web App",
+      period: "Dec 2026",
+      summary: "A free browser tool that checks carbon activity data for errors, converts units, calculates Scope 1, 2 and 3 emissions with official 2026 factors, and keeps a full audit trail.",
+      cover: "assets/img/projects/thumb/cdc-issues.webp",
+      live: "https://cjmanlapat.github.io/carbon-data-checker/",
+      liveLabel: "Live app",
+      images: [
+        { src: "assets/img/projects/full/cdc-issues.webp", thumb: "assets/img/projects/thumb/cdc-issues.webp", caption: "Issues view: every error and warning with the row, the reason and a suggested fix." },
+        { src: "assets/img/projects/full/cdc-results.webp", thumb: "assets/img/projects/thumb/cdc-results.webp", caption: "Results: totals by scope, site, activity and month, using only rows that passed the checks." },
+        { src: "assets/img/projects/full/cdc-hero.webp", thumb: "assets/img/projects/thumb/cdc-hero.webp", caption: "Start screen: drop a CSV, try the sample data or download the template. Nothing is uploaded." }
+      ],
+      description: "A personal project to make carbon data easier to trust. You load a CSV of activity data (electricity, fuels, refrigerants, water, waste and business travel). The tool runs data-quality checks for missing values, impossible dates, unknown activities, wrong or mismatched units, negative values, duplicates, outliers against each site's usual values, and gaps between months. It converts units automatically, then calculates Scope 1, 2 and 3 emissions using the UK Government GHG Conversion Factors 2026 and the Philippine DOE grid emission factors, each traceable to its official factor ID. Every fix needs a reason and goes into a change log, warnings can be reviewed with notes, and the results export as CSV files and a printable report. It runs fully in the browser, so the data never leaves the user's computer.",
+      highlights: [
+        "12 kinds of automated QA/QC checks, with errors kept out of the totals until fixed",
+        "28 activities and 18 units, with factors traceable to the official 2026 DESNZ and DOE sources",
+        "Audit trail: change log with reasons, reviewed warnings, exclusions and a SHA-256 file fingerprint",
+        "Exports a printable report plus results, issue log, change log and corrected data as CSV",
+        "Runs fully in the browser: no upload, no sign-up, works on phone and desktop"
+      ],
+      tools: ["JavaScript", "HTML & CSS", "GHG Protocol", "GitHub Pages"],
+      links: [
+        { label: "Open the live app", url: "https://cjmanlapat.github.io/carbon-data-checker/" },
+        { label: "View the code on GitHub", url: "https://github.com/cjmanlapat/carbon-data-checker" }
+      ]
+    },
     {
       title: "Data Integration and QA/QC Framework for National Marine Litter Monitoring (NPOA-ML)",
       category: "Data & Dashboards",
@@ -271,7 +299,7 @@ window.SITE = {
       type: "Peer-reviewed journal article",
       doi: "10.3390/geohazards6040080",
       summary: "Investigated soil liquefaction triggered by the 17 November 2023 Mw 6.8 earthquake in Sarangani Peninsula through mapping, geomorphological interpretation, geophysical surveys, grain size analysis and comparison with predictive models. Liquefaction features such as sediment vents, fissures, lateral spreads and ground deformation were found mainly in lowlands with shallow groundwater, consistent with existing hazard maps and empirical predictions.",
-      relatedProject: 4                                     // opens Project 4 (LiquePhi)
+      relatedProject: 5                                     // opens Project 5 (LiquePhi)
     }
   ],
 

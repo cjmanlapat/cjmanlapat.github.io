@@ -156,7 +156,7 @@
     $("#projects-grid").innerHTML = projects.map(function (p, i) {
       return '<article class="project card reveal" tabindex="0" role="button" data-index="' + i + '" aria-label="Open project: ' + esc(p.title) + '">' +
         '<div class="project-media"><img src="' + esc(p.cover || (resolveImg(list(p.images)[0]) || {}).thumb || "") + '" alt="" loading="lazy" />' +
-        (p.live ? '<a class="project-live" href="' + esc(p.live) + '" target="_blank" rel="noopener"><span class="dot"></span>Live dashboard ' + icon("external") + "</a>" : "") +
+        (p.live ? '<a class="project-live" href="' + esc(p.live) + '" target="_blank" rel="noopener"><span class="dot"></span>' + esc(p.liveLabel || "Live dashboard") + " " + icon("external") + "</a>" : "") +
         '</div><div class="project-body"><div class="project-meta"><span class="cat">' + esc(p.category) + "</span><span>" + esc(p.period) + '</span></div><h3 class="project-title">' + esc(p.title) +
         '</h3><p class="project-summary">' + esc(p.summary) + '</p><div class="chips sm">' + tagsHTML(list(p.tools).slice(0, 4)) + '</div><span class="project-more">View case study ' + icon("arrow") + "</span></div></article>";
     }).join("");
