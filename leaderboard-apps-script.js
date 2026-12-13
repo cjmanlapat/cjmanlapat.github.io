@@ -10,7 +10,7 @@
  * and seeds it with CJ's record (10/10 in 00:14.24).
  */
 var SHEET_NAME = "Scores";
-var SEED = [["CJ Manlapat", 10, 14240, 1]];
+var SEED = [["CJ", 10, 14240, 1]];
 var NAME_MAX = 20;
 
 function getSheet_() {
@@ -91,7 +91,7 @@ function doPost(e) {
 
 /** Run once from the editor to create the sheet and see the seeded board in the log. */
 function setup() {
-  Logger.log(JSON.stringify(board_("CJ Manlapat")));
+  Logger.log(JSON.stringify(board_("CJ")));
   Logger.log("Sheet: " + SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty("SHEET_ID")).getUrl());
 }
 
