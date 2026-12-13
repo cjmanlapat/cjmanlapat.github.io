@@ -185,6 +185,33 @@ window.SITE = {
               (set liveLabel to change the button text, e.g. "Live app"). */
   projects: [
     {
+      title: "Sinag: rooftop solar calculator and quote for Philippine homes",
+      category: "Personal Project · Web App",
+      period: "Dec 2026",
+      summary: "A free tool that tells a Filipino homeowner how many solar panels they need, what it will cost, how much they save on their Meralco bill, when it pays back, and how much CO2 it avoids.",
+      cover: "assets/img/projects/thumb/sinag-home.webp",
+      live: "https://cjmanlapat.github.io/sinag-solar/",
+      liveLabel: "Live app",
+      images: [
+        { src: "assets/img/projects/full/sinag-home.webp", thumb: "assets/img/projects/thumb/sinag-home.webp", caption: "Results: new monthly bill, payback years, system size, price, solar power and CO2 avoided." },
+        { src: "assets/img/projects/full/sinag-quote.webp", thumb: "assets/img/projects/thumb/sinag-quote.webp", caption: "Itemized quotation with good-quality equipment at market prices, ready to print or save as PDF." },
+        { src: "assets/img/projects/full/sinag-monthly.webp", thumb: "assets/img/projects/thumb/sinag-monthly.webp", caption: "Month by month: solar power against home use, with the wet-season dip." }
+      ],
+      description: "A personal project for Filipinos thinking about rooftop solar. You pick your city, enter your monthly Meralco bill and your roof size. Sinag uses 25 years of NASA POWER sunlight data for that exact spot, blended from the four nearest grid points, to estimate how much power the panels make each month. It sizes the system, builds an itemized quotation with good-quality equipment at current Philippine market prices, and runs a 25-year model that includes net metering, battery storage, rising electricity prices, panel aging, yearly cleaning and an inverter replacement. CO2 avoided uses the DOE National Grid Emission Factor for Luzon–Visayas or Mindanao. Solar installers can enter their own prices, add their company details, print quotes and share a link with their customers. The math was checked against a separate Python version to the centavo.",
+      highlights: [
+        "NASA POWER sunlight (2001–2025) for 83 cities or any exact location, with smooth blending between grid points",
+        "Meralco December 2026 rate, net-metering credits and an optional battery, simulated month by month for 25 years",
+        "Itemized quotation (panels, inverter, battery, mounting, wiring, labor, permits, VAT) that installers can edit and print",
+        "Shows new monthly bill, payback years, 25-year savings and CO2 avoided using the DOE grid factor",
+        "Runs fully in the browser: no sign-up, prices saved on the device, works on phone and desktop"
+      ],
+      tools: ["JavaScript", "NASA POWER API", "HTML & CSS", "GitHub Pages"],
+      links: [
+        { label: "Open the live app", url: "https://cjmanlapat.github.io/sinag-solar/" },
+        { label: "View the code on GitHub", url: "https://github.com/cjmanlapat/sinag-solar" }
+      ]
+    },
+    {
       title: "Carbon Data Checker: an open-source QA/QC and emissions calculator",
       category: "Personal Project · Web App",
       period: "Dec 2026",
@@ -299,7 +326,7 @@ window.SITE = {
       type: "Peer-reviewed journal article",
       doi: "10.3390/geohazards6040080",
       summary: "Investigated soil liquefaction triggered by the 17 November 2023 Mw 6.8 earthquake in Sarangani Peninsula through mapping, geomorphological interpretation, geophysical surveys, grain size analysis and comparison with predictive models. Liquefaction features such as sediment vents, fissures, lateral spreads and ground deformation were found mainly in lowlands with shallow groundwater, consistent with existing hazard maps and empirical predictions.",
-      relatedProject: 5                                     // opens Project 5 (LiquePhi)
+      relatedProject: 6                                     // opens Project 6 (LiquePhi)
     }
   ],
 
