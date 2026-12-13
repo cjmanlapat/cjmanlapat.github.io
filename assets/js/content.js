@@ -339,6 +339,9 @@ window.SITE = {
      link:       official verification page
      pdf:        downloadable PDF (optional)                                   */
   certifications: [
+    { title: "Carbon Literacy Certification (Carbon Literate)", issuer: "The Carbon Literacy Trust", credential: "00172502", date: "Nov 17, 2026",
+      image: "assets/img/certificates/carbon-literacy.webp", thumb: "assets/img/certificates/carbon-literacy-thumb.webp",
+      pdf: "assets/files/certificates/Carbon-Literacy-Certificate.pdf" },
     { title: "Understanding Cloud Computing", issuer: "DataCamp", credential: "#50,675,425", date: "Nov 13, 2026",
       image: "assets/img/certificates/datacamp-understanding-cloud-computing.webp", thumb: "assets/img/certificates/datacamp-understanding-cloud-computing-thumb.webp",
       link: "https://www.datacamp.com/statement-of-accomplishment/course/b35229e93207284cc3f724b5fb7773ca82dd6ca6", pdf: "assets/files/certificates/Understanding-Cloud-Computing.pdf" },
