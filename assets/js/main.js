@@ -543,9 +543,12 @@
     var hl = list(p.highlights);
     $("#pm-highlights-wrap").hidden = !hl.length;
     $("#pm-highlights").innerHTML = hl.map(function (r) { return "<li>" + icon("check") + "<span>" + esc(r) + "</span></li>"; }).join("");
+    var hasReq = false;
     $("#pm-links").innerHTML = list(p.links).map(function (l, k) {
+      if (l.request) { hasReq = true; return '<button type="button" class="btn btn-sm ' + (k ? "btn-ghost" : "btn-primary") + '" data-request="' + esc(l.request) + '">' + icon("lock") + " " + esc(l.label || "Request the code") + "</button>"; }
       return '<a class="btn btn-sm ' + (k ? "btn-ghost" : "btn-primary") + '" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " " + icon("external") + "</a>";
     }).join("");
+    $("#pm-req-note").hidden = !hasReq;
     $("#pm-thumbs").innerHTML = pm.imgs.length > 1 ? pm.imgs.map(function (im, i) {
       return '<button data-i="' + i + '" aria-label="Show image ' + (i + 1) + '"><img src="' + esc(im.thumb) + '" alt="" loading="lazy" /></button>';
     }).join("") : "";
@@ -598,6 +601,23 @@
       if (e.key === "ArrowRight") showSlide(pm.i + 1);
     });
     pm.el.addEventListener("close", function () { try { history.replaceState(null, "", "#projects"); } catch (e) {} });
+    // "Request the code": the source isn't linked directly; visitors ask first through the contact form.
+    $("#pm-links").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-request]"); if (!b) return;
+      var proj = b.getAttribute("data-request");
+      pm.el.close();
+      setTimeout(function () {
+        showPage("contact");
+        try { history.replaceState(null, "", "#contact"); } catch (err) {}
+        var subj = $("#f-subject"), msg = $("#f-message");
+        subj.value = "Code request: " + proj;
+        if (!msg.value.trim() || /^Hi CJ,\n\nI'd like to request access to the code/.test(msg.value)) {
+          msg.value = "Hi CJ,\n\nI'd like to request access to the code for " + proj + ".\n\nWhat I'll use it for: \nMy GitHub username: ";
+        }
+        [subj, msg].forEach(function (el) { el.dispatchEvent(new Event("input", { bubbles: true })); });
+        setTimeout(function () { var n = $("#f-name"); (n.value.trim() ? msg : n).focus({ preventScroll: true }); }, 450);
+      }, 60);
+    });
     wireDialog(pm.el);
   }
 

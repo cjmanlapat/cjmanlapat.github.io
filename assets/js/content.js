@@ -208,7 +208,7 @@ window.SITE = {
       tools: ["JavaScript", "NASA POWER API", "HTML & CSS", "GitHub Pages"],
       links: [
         { label: "Open the live app", url: "https://cjmanlapat.github.io/sinag-solar/" },
-        { label: "View the code on GitHub", url: "https://github.com/cjmanlapat/sinag-solar" }
+        { label: "Request the code", request: "Sinag (rooftop solar calculator)" }
       ]
     },
     {
@@ -235,7 +235,7 @@ window.SITE = {
       tools: ["JavaScript", "HTML & CSS", "GHG Protocol", "GitHub Pages"],
       links: [
         { label: "Open the live app", url: "https://cjmanlapat.github.io/carbon-data-checker/" },
-        { label: "View the code on GitHub", url: "https://github.com/cjmanlapat/carbon-data-checker" }
+        { label: "Request the code", request: "Carbon Data Checker" }
       ]
     },
     {
