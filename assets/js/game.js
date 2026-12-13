@@ -92,10 +92,10 @@
     var me = (st.name || "").toLowerCase();
     var rows = board.top.map(function (r, i) {
       var mine = me && r.name.toLowerCase() === me;
-      return '<tr class="' + (mine ? "me" : "") + (i < 3 ? " podium p" + (i + 1) : "") + '"><td class="rk">' + (i + 1) + '</td><td class="nm">' + esc(r.name) + (mine ? ' <span class="you">you</span>' : "") + '</td><td class="fd">' + r.found + '<span>/10</span></td><td class="tm">' + fmt(r.timeMs) + "</td></tr>";
+      return '<tr class="' + (mine ? "me" : "") + (i < 3 ? " podium p" + (i + 1) : "") + '"><td class="rk">' + (i + 1) + '</td><td class="nm"><div class="nm-in"><span class="nm-t">' + esc(r.name) + "</span>" + (mine ? '<span class="you">you</span>' : "") + '</div></td><td class="fd">' + r.found + '<span>/10</span></td><td class="tm">' + fmt(r.timeMs) + "</td></tr>";
     }).join("");
     var inTop = board.me && board.top.some(function (r) { return r.name.toLowerCase() === me; });
-    if (board.me && !inTop) rows += '<tr class="gap"><td colspan="4">···</td></tr><tr class="me"><td class="rk">' + board.me.rank + '</td><td class="nm">' + esc(board.me.name) + ' <span class="you">you</span></td><td class="fd">' + board.me.found + '<span>/10</span></td><td class="tm">' + fmt(board.me.timeMs) + "</td></tr>";
+    if (board.me && !inTop) rows += '<tr class="gap"><td colspan="4">···</td></tr><tr class="me"><td class="rk">' + board.me.rank + '</td><td class="nm"><div class="nm-in"><span class="nm-t">' + esc(board.me.name) + '</span><span class="you">you</span></div></td><td class="fd">' + board.me.found + '<span>/10</span></td><td class="tm">' + fmt(board.me.timeMs) + "</td></tr>";
     if (!rows) rows = '<tr><td colspan="4" class="empty">' + (board.loading ? "Loading…" : "No scores yet.") + "</td></tr>";
     el.innerHTML = rows;
     var note = root.querySelector("[data-board-note]");
@@ -113,8 +113,8 @@
     root.innerHTML = '<div class="hunt-layout"><div class="hunt-main"><div class="hunt-intro card">' +
       '<p class="hunt-lead">Every row below is meter data that slipped through a pipeline. Each table hides <strong>10 data-quality issues</strong>. Tap the cells that are wrong.</p>' +
       '<ul class="hunt-rules">' +
-      "<li>" + icon("search") + "<span>Misspelled cities & countries, a city in the wrong country, an impossible date, a negative reading and a duplicate meter ID.</span></li>" +
-      '<li><span class="oz-demo">' + glyphs("0") + "&nbsp;vs&nbsp;" + glyphs("O") + "</span><span>Letters <b>O</b> pretending to be zeros, hiding in IDs and usage values. A real zero has a slash.</span></li>" +
+      "<li>" + icon("search") + "<span>Trust nothing. Check every column. Some mistakes are easy to spot, some are hiding in plain sight.</span></li>" +
+      "<li>" + icon("clock") + "<span>The clock starts when the table appears. More finds and a faster time put you higher on the board.</span></li>" +
       "<li>" + icon("heart") + "<span>3 lives. Each wrong tap costs one.</span></li>" +
       "<li>" + icon("bulb") + "<span>Stuck? A hint points to an issue but adds 10 seconds.</span></li></ul>" +
       '<form class="hunt-start" novalidate><label for="dh-name">Your name or nickname</label><div class="hs-row"><input id="dh-name" name="name" maxlength="' + NAME_MAX + '" autocomplete="nickname" placeholder="e.g. Pipeline Sleuth" value="' + esc(st.name) + '" required>' +
