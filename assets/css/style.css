@@ -603,6 +603,8 @@ dialog::backdrop { background: rgba(10, 12, 16, .55); backdrop-filter: blur(6px)
 .pm-body h3 { font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); line-height: 1.28; padding-right: 2.6rem; font-weight: 600; letter-spacing: -.015em; }
 .pm-links { display: flex; flex-wrap: wrap; gap: .5rem; }
 .pm-links:empty { display: none; }
+.pm-req-note { margin: -.45rem 0 0; font-size: .8rem; color: var(--faint); }
+.pm-req-note[hidden] { display: none; }
 .pm-desc { color: var(--muted); margin: 0; font-size: .94rem; }
 .pm-body h4 { font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--faint); margin-bottom: .55rem; font-weight: 500; }
 .results { display: grid; gap: .5rem; }
