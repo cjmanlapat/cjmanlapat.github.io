@@ -54,7 +54,7 @@ window.SITE = {
       { label: "Based in", value: "Santa Maria, Bulacan" },
       { label: "Languages", value: "English & Filipino" },
       { label: "Focus", value: "Data quality · Automation · Dashboards" },
-      { label: "Currently", value: "Carbon & environmental data, Cambridge University Press & Assessment" }
+      { label: "Currently", value: "Environmental Data Analyst, Cambridge University Press & Assessment" }
     ]
   },
 
@@ -90,12 +90,13 @@ window.SITE = {
       { group: "Programming Languages", items: ["Python", "SQL"] },
       { group: "Data Analysis", items: ["Pandas", "Excel", "SPSS"] },
       { group: "Data Engineering & Cloud", items: ["PySpark", "Hadoop", "HUE", "Cloudera AI Workbench", "AWS"] },
-      { group: "Business Intelligence & Automation", items: ["Power BI", "Tableau", "Power Automate"] },
+      { group: "Business Intelligence & Visualization", items: ["Power BI", "Tableau"] },
+      { group: "Automation", items: ["Power Automate", "Selenium"] },
       { group: "GIS & Remote Sensing", items: ["ArcGIS", "QGIS", "SeaDAS"] },
       { group: "Earth Observation Data", items: ["Sentinel-2", "Landsat 8–9", "MODIS-Aqua", "USGS SRTM", "NASA Earthdata", "NAMRIA IFSAR"] },
       { group: "AI Tools", items: ["OpenAI (ChatGPT)", "Anthropic (Claude)", "Claude Code"] },
       { group: "Security & Identity", items: ["Okta"] },
-      { group: "Developer Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ", "PyCharm", "JIRA", "Google Workspace"] }
+      { group: "Developer Tools", items: ["Git", "GitHub", "VS Code", "PyCharm", "JIRA", "Google Workspace"] }
     ] },
     { section: "Technical Expertise", groups: [
       { group: "Data", items: ["ETL & Data Pipelines", "Data Validation & Cleaning", "Data Reconciliation", "Database Management", "Process Automation", "Dashboard Development", "Statistical Analysis", "KPI & Metrics Tracking"] },

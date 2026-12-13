@@ -137,7 +137,7 @@
     $("#stack-intro").textContent = S.stackIntro || "";
     $("#stack-list").innerHTML = list(S.stack).map(function (sec) {
       var groups = list(sec.groups || [sec]);
-      return '<section class="skill-section reveal">' + (sec.section ? '<h3 class="skill-section-title">' + esc(sec.section) + "</h3>" : "") + '<div class="stack">' +
+      return '<section class="skill-section reveal">' + (sec.section ? '<h3 class="skill-section-title">' + esc(sec.section) + "</h3>" : "") + '<div class="stack" style="--cols:' + Math.min(groups.length, 3) + '">' +
         groups.map(function (g) { return '<div class="stack-group"><h4>' + esc(g.group) + '</h4><div class="chips">' + tagsHTML(g.items) + "</div></div>"; }).join("") + "</div></section>";
     }).join("");
   }
