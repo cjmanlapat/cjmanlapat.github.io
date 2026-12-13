@@ -72,10 +72,28 @@
       fig.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
       fig.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
     }
+    var t0 = 0, sx = 0, sy = 0, moved = false, hideT = null;
     fig.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { at(e); fig.classList.add("lens"); } });
-    fig.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") at(e); });
+    fig.addEventListener("pointermove", function (e) {
+      at(e);
+      if (e.pointerType !== "mouse" && Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy) > 8) moved = true;
+    });
     fig.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") fig.classList.remove("lens"); });
-    fig.addEventListener("click", function (e) { if (e.pointerType !== "mouse") fig.classList.toggle("full"); });
+    // Touch: press shows the lens under the finger, dragging moves it, a quick tap reveals the whole photo
+    fig.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse") return;
+      clearTimeout(hideT); t0 = Date.now(); sx = e.clientX; sy = e.clientY; moved = false;
+      at(e); fig.classList.remove("full"); fig.classList.add("lens");
+    });
+    function release(e, cancelled) {
+      if (e.pointerType === "mouse") return;
+      var tap = !cancelled && !moved && Date.now() - t0 < 300;
+      fig.classList.remove("lens");
+      if (tap) { at(e); fig.classList.add("full"); hideT = setTimeout(function () { fig.classList.remove("full"); }, 3500); }
+    }
+    fig.addEventListener("pointerup", function (e) { release(e, false); });
+    fig.addEventListener("pointercancel", function (e) { release(e, true); });
+    fig.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     fig.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fig.classList.toggle("full"); } });
   }
 
@@ -117,8 +135,10 @@
 
   function renderStack() {
     $("#stack-intro").textContent = S.stackIntro || "";
-    $("#stack-list").innerHTML = list(S.stack).map(function (g) {
-      return '<div class="stack-group reveal"><h3>' + esc(g.group) + '</h3><div class="chips">' + tagsHTML(g.items) + "</div></div>";
+    $("#stack-list").innerHTML = list(S.stack).map(function (sec) {
+      var groups = list(sec.groups || [sec]);
+      return '<section class="skill-section reveal">' + (sec.section ? '<h3 class="skill-section-title">' + esc(sec.section) + "</h3>" : "") + '<div class="stack">' +
+        groups.map(function (g) { return '<div class="stack-group"><h4>' + esc(g.group) + '</h4><div class="chips">' + tagsHTML(g.items) + "</div></div>"; }).join("") + "</div></section>";
     }).join("");
   }
 
@@ -144,23 +164,22 @@
 
   function renderPublications() {
     var pubs = list(S.publications), box = $("#publications");
-    box.innerHTML = pubs.map(function (p, n) {
+    box.innerHTML = pubs.map(function (p) {
       var url = p.url || (p.doi ? "https://doi.org/" + p.doi : "");
       var authors = esc(p.authors);
       if (p.highlight) authors = authors.split(esc(p.highlight)).join("<strong>" + esc(p.highlight) + "</strong>");
-      var fig = p.figure && GALLERY[p.figure];
-      var cite = p.authors + " (" + (String(p.date).match(/\d{4}/) || [""])[0] + "). " + p.title + ". " + p.journal + ", " + (p.volume || "") + ". https://doi.org/" + p.doi;
+      var year = (String(p.date).match(/\d{4}/) || [""])[0];
+      var cite = p.authors + " (" + year + "). " + p.title + ". " + p.journal + ", " + (p.volume || "") + ". https://doi.org/" + p.doi;
       return '<article class="paper card reveal">' +
-        (fig ? '<figure class="paper-figure" data-fig="' + n + '"><img src="' + esc(fig.thumb || fig.src) + '" alt="' + esc(fig.title) + '" loading="lazy" /><figcaption>' + esc(fig.title) + "</figcaption></figure>" : "") +
-        '<div class="paper-body"><div class="paper-type"><span class="j">' + esc(p.journal) + "</span><span>" + esc(p.type || "") + '</span></div><h3 class="paper-title">' + esc(p.title) + '</h3><p class="paper-authors">' + authors +
-        '</p><dl class="paper-meta"><div><dt>Published</dt><dd>' + esc(p.date) + "</dd></div><div><dt>Volume</dt><dd>" + esc(p.volume) + "</dd></div><div><dt>DOI</dt><dd>" + esc(p.doi) + '</dd></div></dl><div class="paper-actions">' +
+        '<div class="paper-art" aria-hidden="true"><div class="sheet"><span class="sheet-badge">' + icon("check") + 'Peer-reviewed</span><span class="sheet-j">' + esc(p.journal) + '</span><span class="sheet-y">' + esc(year) + '</span><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div><div class="paper-stamp">' + icon("book") + "<span>Published<br>research article</span></div></div>" +
+        '<div class="paper-body"><div class="paper-type"><span class="j">' + esc(p.journal) + "</span><span>" + esc(p.type || "") + '</span></div><h3 class="paper-title">' + esc(p.title) + '</h3><p class="paper-authors">' + authors + "</p>" +
+        (p.summary ? '<p class="paper-summary">' + esc(p.summary) + "</p>" : "") +
+        '<dl class="paper-meta"><div><dt>Published</dt><dd>' + esc(p.date) + "</dd></div><div><dt>Volume</dt><dd>" + esc(p.volume) + "</dd></div><div><dt>DOI</dt><dd>" + esc(p.doi) + '</dd></div></dl><div class="paper-actions">' +
         (url ? '<a class="btn btn-primary btn-sm" href="' + esc(url) + '" target="_blank" rel="noopener">Read the paper ' + icon("external") + "</a>" : "") +
         (p.relatedProject ? '<button class="btn btn-ghost btn-sm" data-related="' + (p.relatedProject - 1) + '">Related project ' + icon("arrow") + "</button>" : "") +
         '<button class="btn btn-ghost btn-sm" data-cite="' + esc(cite) + '">' + icon("copy") + '<span>Copy citation</span></button></div></div></article>';
     }).join("");
     box.addEventListener("click", function (e) {
-      var f = e.target.closest("[data-fig]");
-      if (f) { var m = GALLERY[pubs[+f.getAttribute("data-fig")].figure]; openLightbox([{ src: m.src, caption: m.title + " — " + m.caption }], 0); return; }
       var r = e.target.closest("[data-related]");
       if (r) { openProject(+r.getAttribute("data-related")); return; }
       var c = e.target.closest("[data-cite]");
@@ -226,7 +245,7 @@
 
     // keyboard: PageUp / PageDown (and arrows when nothing else is focused)
     document.addEventListener("keydown", function (e) {
-      if ($$("dialog[open]").length) return;
+      if ($$("dialog[open]").length || (window.DataHunt && window.DataHunt.active())) return;
       var t = e.target, typing = /input|textarea|select/i.test(t.tagName) || t.isContentEditable;
       if (typing) return;
       var free = t === document.body || t.classList.contains("page");
@@ -237,7 +256,7 @@
     // mouse wheel / trackpad past the end of a page moves to the next page (desktop)
     var acc = 0, lastWheel = 0, locked = false;
     $(".pages").addEventListener("wheel", function (e) {
-      if (e.ctrlKey || $$("dialog[open]").length || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (e.ctrlKey || $$("dialog[open]").length || Math.abs(e.deltaX) > Math.abs(e.deltaY) || (window.DataHunt && window.DataHunt.active())) return;
       var now = Date.now(), gap = now - lastWheel; lastWheel = now;
       if (gap > 280) { acc = 0; locked = false; }
       if (locked) return;
@@ -712,5 +731,7 @@
   [renderBasics, initPortrait, renderSocials, renderStats, renderAbout, renderStack, renderExperience, renderProjects, renderPublications, renderContact,
    initBackground, initTheme, initMenu, initTabs, initLightbox, initProjectModal, renderMaps, renderCerts, initCopy, initForm, initPages].forEach(safe);
   onPageShow.home = function (id) { if (id === "home") setTimeout(countUp, 300); };
+  onPageShow.play = function (id) { if (window.DataHunt) window.DataHunt.onPage(id); };
+  window.PortfolioSite = { go: function (id) { navigate(id); } };
   safe(fromHash);
 })();

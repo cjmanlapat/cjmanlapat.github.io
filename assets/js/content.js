@@ -13,7 +13,7 @@ window.SITE = {
   fullName: "Carlos Jose Francis C. Manlapat", // used for search engines
   initials: "CM",
   quote: "Rooted in Science. Driven by Data. Mapped for Impact.",
-  roles: ["Environmental Data Analyst", "GIS & Remote Sensing Analyst", "Power BI Dashboard Developer"],
+  roles: ["Environmental Data Analyst", "Power BI Developer", "Data Quality & Automation"],
   location: "Santa Maria, Bulacan, Philippines",
   email: "cjfrancismanlapat@gmail.com",       // shown on the site; visitors email this address
   phone: "",                                  // leave "" to keep your number private
@@ -25,8 +25,8 @@ window.SITE = {
   /* Short introduction on the home page.
      {icon|words} becomes a small tag with an icon. Icons: chart, bar, map, cloud, leaf, db, spark, wand, sat */
   intro: [
-    "I'm an {chart|environmental data analyst}. I build {bar|Power BI dashboards} & {map|GIS maps}, and these days I'm focused on {cloud|cloud data engineering}.",
-    "Right now I'm automating {leaf|carbon data} workflows every day. I love turning {db|messy data} into {spark|insights} people can act on."
+    "I'm an {chart|environmental data analyst}. I build {bar|Power BI dashboards}, run {check|data validation & cleaning}, and write {wand|automations} that make data processes faster.",
+    "Right now I'm shaping the {leaf|carbon accounting methodology} for my team and the {cloud|data pipelines} behind it. I love turning {db|messy data} into {spark|insights} people can act on."
   ],
 
   socials: {
@@ -38,9 +38,9 @@ window.SITE = {
 
   /* ---------- NUMBERS ON THE HOME PAGE ("link" makes a box clickable) ---------- */
   stats: [
-    { value: 5,  suffix: "",  label: "Power BI dashboards built" },
+    { value: 10, suffix: "+", label: "Power BI dashboards built" },
+    { value: 6,  suffix: "",  label: "Processes automated" },
     { value: 17, suffix: "",  label: "GIS maps produced" },
-    { value: 10, suffix: "+", label: "Environmental datasets processed" },
     { value: 1,  suffix: "",  label: "Published research ↗", link: "#research" }
   ],
 
@@ -53,8 +53,8 @@ window.SITE = {
     facts: [
       { label: "Based in", value: "Santa Maria, Bulacan" },
       { label: "Languages", value: "English & Filipino" },
-      { label: "Focus", value: "Data · GIS · Sustainability" },
-      { label: "Research", value: "GeoHazards (MDPI), 2025" }
+      { label: "Focus", value: "Data quality · Automation · Dashboards" },
+      { label: "Currently", value: "Carbon & environmental data, Cambridge University Press & Assessment" }
     ]
   },
 
@@ -74,20 +74,36 @@ window.SITE = {
     { label: "Self-development", icon: "sprout" }
   ],
 
-  /* ---------- TECH STACK ---------- */
-  stackIntro: "The languages, tools and platforms I use across data analysis, data engineering, visualization, GIS and AI.",
+  /* ---------- PLAY: DATA HUNT ----------
+     leaderboardEndpoint: the "Data Hunt Leaderboard" Apps Script web app URL
+     (separate from the contact form). Leave "" to keep scores in each visitor's browser only. */
+  game: {
+    leaderboardEndpoint: "https://script.google.com/macros/s/AKfycbyME13Vv4mJ-aAalZBw8oItmr6cP5k4vhTYA41HiUFx_sLNkffGfRYvBMzCf8zkneuE9Q/exec",
+    seed: [{ name: "CJ Manlapat", found: 10, timeMs: 14240 }]
+  },
+
+  /* ---------- SKILLS & EXPERTISE ----------
+     Three sections; each has groups of chips. */
+  stackIntro: "The tools, technical expertise and working strengths I bring to data analysis, data engineering, visualization, GIS and AI.",
   stack: [
-    { group: "Programming Languages", items: ["Python", "SQL"] },
-    { group: "Data Analysis", items: ["Pandas", "Excel", "SPSS", "Statistical Analysis", "ETL Pipelines", "Data Validation & QA/QC"] },
-    { group: "Big Data & Cloud", items: ["PySpark", "Hadoop", "HUE", "Cloudera AI Workbench", "AWS"] },
-    { group: "Business Intelligence & Visualization", items: ["Power BI", "Tableau", "Power Automate"] },
-    { group: "GIS & Remote Sensing", items: ["ArcGIS", "QGIS", "SeaDAS", "LiDAR DTM Processing"] },
-    { group: "Earth Observation Data", items: ["Sentinel-2", "Landsat 8–9", "MODIS-Aqua", "USGS SRTM", "NASA Earthdata", "NAMRIA IFSAR"] },
-    { group: "AI Tools", items: ["OpenAI (ChatGPT)", "Anthropic (Claude)", "Claude Code"] },
-    { group: "Security & Identity", items: ["Okta"] },
-    { group: "Developer Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ", "PyCharm", "JIRA", "Google Workspace"] },
-    { group: "Environmental Science", items: ["Sustainability Reporting", "Carbon (GHG) Accounting", "Environmental Impact Assessment", "Water & Sediment Quality", "Field Sampling", "Scientific Writing"] },
-    { group: "Professional Skills", items: ["Critical Thinking", "Stakeholder Engagement", "Cross-functional Teamwork", "Adaptability", "Time Management", "Organization"] }
+    { section: "Tech Stack", groups: [
+      { group: "Programming Languages", items: ["Python", "SQL"] },
+      { group: "Data Analysis", items: ["Pandas", "Excel", "SPSS"] },
+      { group: "Data Engineering & Cloud", items: ["PySpark", "Hadoop", "HUE", "Cloudera AI Workbench", "AWS"] },
+      { group: "Business Intelligence & Automation", items: ["Power BI", "Tableau", "Power Automate"] },
+      { group: "GIS & Remote Sensing", items: ["ArcGIS", "QGIS", "SeaDAS"] },
+      { group: "Earth Observation Data", items: ["Sentinel-2", "Landsat 8–9", "MODIS-Aqua", "USGS SRTM", "NASA Earthdata", "NAMRIA IFSAR"] },
+      { group: "AI Tools", items: ["OpenAI (ChatGPT)", "Anthropic (Claude)", "Claude Code"] },
+      { group: "Security & Identity", items: ["Okta"] },
+      { group: "Developer Tools", items: ["Git", "GitHub", "VS Code", "IntelliJ", "PyCharm", "JIRA", "Google Workspace"] }
+    ] },
+    { section: "Technical Expertise", groups: [
+      { group: "Data", items: ["ETL & Data Pipelines", "Data Validation & Cleaning", "Data Reconciliation", "Database Management", "Process Automation", "Dashboard Development", "Statistical Analysis", "KPI & Metrics Tracking"] },
+      { group: "Environmental Science", items: ["Carbon (GHG) Accounting", "Sustainability Reporting", "Environmental Impact Assessment", "Water & Sediment Quality", "LiDAR DTM Processing", "Field Data Collection", "Scientific Research & Writing"] }
+    ] },
+    { section: "Soft Skills", groups: [
+      { group: "Working Style", items: ["Project Management", "Critical Thinking", "Stakeholder Engagement", "Cross-functional Teamwork", "Adaptability", "Time Management", "Organization"] }
+    ] }
   ],
 
   /* ---------- WORK EXPERIENCE (newest first) ---------- */
@@ -95,7 +111,7 @@ window.SITE = {
     {
       role: "Environmental Data Analyst",
       company: "Cambridge University Press & Assessment",
-      location: "Environmental Accounting & Reporting Team · Makati City",
+      location: "Environmental Accounting & Reporting Team · Salcedo, Makati City",
       start: "Jun 2026",
       end: "Present",
       points: [
@@ -103,6 +119,7 @@ window.SITE = {
         "Map and transform data across multiple environmental sources, standardising fields, units and classifications for consistency and traceability.",
         "Apply data quality checks and reconciliation to find missing, inconsistent or anomalous records, and resolve them with data owners.",
         "Develop a carbon footprint dashboard in Power BI following GHG accounting principles.",
+        "Build repeatable data-processing and validation workflows that reduce manual data handling and make reporting outputs more reliable.",
         "Collaborate with cross-functional and international stakeholders on data requirements and reporting deliverables."
       ],
       tools: ["SQL", "PySpark", "Hadoop · HUE", "Cloudera", "Power BI", "GitHub Enterprise"]
@@ -252,7 +269,7 @@ window.SITE = {
       date: "12 December 2025",
       type: "Peer-reviewed journal article",
       doi: "10.3390/geohazards6040080",
-      figure: "liquephi-sarangani-geomorph-liquefaction",   // a map id from the gallery
+      summary: "Investigated soil liquefaction triggered by the 17 November 2023 Mw 6.8 earthquake in Sarangani Peninsula through mapping, geomorphological interpretation, geophysical surveys, grain size analysis and comparison with predictive models. Liquefaction features such as sediment vents, fissures, lateral spreads and ground deformation were found mainly in lowlands with shallow groundwater, consistent with existing hazard maps and empirical predictions.",
       relatedProject: 4                                     // opens Project 4 (LiquePhi)
     }
   ],
